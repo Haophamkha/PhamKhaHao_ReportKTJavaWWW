@@ -1,0 +1,62 @@
+<link rel="stylesheet" href="/css/style.css"/>
+
+<div class="container">
+    <div class="navbar">
+
+        <div class="logo">MyShop</div>
+
+        <div class="menu">
+            <a th:href="@{/admin/products}">Admin</a>
+            <a th:href="@{/products}">Products</a>
+        </div>
+
+        <div class="user">
+            👤 <span th:text="${#authentication.name}"></span>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+    </div>    <div class="card header">
+        <div>
+            <h2>Product List</h2>
+            <div class="small">
+                User: <b th:text="${#authentication.name}"></b>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="card">
+        <form method="get" class="search-box">
+            <input name="keyword" th:value="${keyword}" placeholder="Search product..."/>
+            <button>Search</button>
+        </form>
+    </div>
+
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Category</th>
+        </tr>
+
+        <tr th:each="p : ${products}">
+            <td>
+                <img th:src="${p.imageUrl}" width="60" height="60"
+                     style="object-fit:cover;border-radius:8px;"/>
+            </td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.description}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.quantity}"></td>
+            <td th:text="${p.category.name}"></td>
+        </tr>
+    </table>
+
+</div>

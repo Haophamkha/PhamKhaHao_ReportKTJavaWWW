@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="/css/style.css"/>
+
+<div class="container">
+    <div class="navbar">
+
+        <div class="logo">MyShop</div>
+
+        <div class="menu">
+            <a th:href="@{/admin/products}">Admin</a>
+            <a th:href="@{/products}">Products</a>
+        </div>
+
+        <div class="user">
+            👤 <span th:text="${#authentication.name}"></span>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+    </div>    <div class="success" th:if="${success}" th:text="${success}"></div>
+    <div class="card header">
+        <h2>Admin Products</h2>
+
+        <div>
+            <a class="add" th:href="@{/admin/products/create}">+ Add Product</a>
+
+
+        </div>
+    </div>
+
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="p : ${products}">
+            <td>
+                <img th:src="${p.imageUrl}" width="60" height="60"
+                     style="object-fit:cover;border-radius:8px;"/>
+            </td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.description}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.quantity}"></td>
+            <td>
+                <a class="edit" th:href="@{/admin/products/edit/{id}(id=${p.id})}">Edit</a>
+                <a class="delete" th:href="@{/admin/products/delete/{id}(id=${p.id})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+
+</div>

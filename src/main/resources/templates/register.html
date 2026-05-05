@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="/css/style.css"/>
+
+<div class="login-box">
+    <h2>Create Account</h2>
+
+    <form method="post" th:action="@{/register}">
+
+        <input name="username" placeholder="Username"/>
+
+        <input name="password" type="password" placeholder="Password"/>
+
+        <input name="fullName" placeholder="Full name"/>
+
+        <!-- chọn quyền -->
+        <select name="role">
+            <option value="ROLE_USER">User</option>
+            <option value="ROLE_ADMIN">Admin</option>
+        </select>
+
+        <button>Create</button>
+    </form>
+
+    <a th:href="@{/login}">Back to login</a>
+</div>

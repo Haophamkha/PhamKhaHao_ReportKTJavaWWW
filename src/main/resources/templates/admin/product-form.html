@@ -1,0 +1,59 @@
+<link rel="stylesheet" href="/css/style.css"/>
+
+<div class="container">
+
+    <script th:if="${success}">
+        alert('[[${success}]]');
+    </script>
+
+    <div class="card header">
+        <h2>Product Form</h2>
+        <a th:href="@{/admin/products}">Back</a>
+    </div>
+
+    <div class="card">
+
+        <form th:action="@{/admin/products/save}"
+              th:object="${product}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <label>Name</label>
+            <input th:field="*{name}" />
+            <div class="error" th:errors="*{name}"></div>
+
+            <label>Description</label>
+            <input th:field="*{description}" />
+
+            <label>Image URL</label>
+            <input th:field="*{imageUrl}" />
+
+            <label>Price</label>
+            <input type="number" th:field="*{price}" />
+            <div class="error" th:errors="*{price}"></div>
+
+            <label>Quantity</label>
+            <input type="number" th:field="*{quantity}" />
+            <div class="error" th:errors="*{quantity}"></div>
+
+            <label>Category</label>
+            <select th:field="*{category.id}">
+                <option value="">-- Choose --</option>
+
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}">
+                </option>
+
+            </select>
+
+            <div class="error" th:errors="*{category}"></div>
+
+            <button type="submit">Save</button>
+
+        </form>
+
+    </div>
+
+</div>
